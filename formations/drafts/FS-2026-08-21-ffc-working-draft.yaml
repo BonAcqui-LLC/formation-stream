@@ -1,0 +1,43 @@
+schema_version: formation.v0.1
+id: FS-2026-08-21-ffc-working-draft
+type: paper
+title: Formative Field Computing working drafts are now public
+projects:
+  - Fractalish
+  - FFC
+  - CRR
+  - FPG
+question: >
+  Can a consequence of prior formation become a condition-sensitive
+  future route without encoding the destination explicitly?
+body: >
+  We are publishing four working drafts as we work through them:
+  Formative Field Computing, Conditional Reconstructive Recruitment,
+  Formative Propagation Grammar, and Melissa's bridge note.
+  A structured field or perturbation may recruit only what is presently
+  admissible. Formation may change later susceptibility. A return path
+  is navigation, not evidence. This is a research invitation, not a
+  demonstration. Snapshot closure would still be a successful result.
+epistemic_status: speculative
+project_status: proposed
+claims:
+  - These drafts name a testable stack. They do not establish the stack.
+holds:
+  - no physical demonstration
+  - no cross-substrate recurrence
+  - no machine-consciousness claim
+  - no claim of superiority over conventional addressing
+falsifiers:
+  - a richer present-state description screens history off
+  - the destination is actually encoded by conventional addressing
+  - ordinary resonance or reservoir computing explains all proposed assays
+invitation: Attack the drafts. A useful falsifier is more valuable than agreement.
+visibility: public
+sensitivity: []
+artifact:
+  url: https://fractalish.com/research/formative-field-computing/
+  kind: working_draft_packet
+publish:
+  x: true
+  mode: review
+  prefer: auto
