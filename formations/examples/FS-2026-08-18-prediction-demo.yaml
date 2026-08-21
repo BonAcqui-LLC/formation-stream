@@ -1,0 +1,35 @@
+schema_version: formation.v0.1
+id: FS-2026-08-18-prediction-demo
+type: prediction
+title: Matched-morphology intervention will beat observational history gain
+projects:
+  - Fractalish
+  - SSD
+question: >
+  Will a matched-present intervention identify formative residue that an
+  observational history-conditioned score cannot?
+body: >
+  Example capsule for the prediction freeze path. Not a live scientific bet.
+epistemic_status: speculative
+project_status: proposed
+prediction:
+  statement: >
+    Under a frozen matched-morphology protocol, observational Δ_RA will
+    fail to identify alias versus process, while a paired intervention
+    will recover the split.
+  baseline: observational proper score on P(Y|S) vs P(Y|S,H)
+  scoring_rule: predeclared proper score plus intervention source split
+  tolerance: qualitative identification, not a numeric leaderboard
+  data_exposure: withheld
+  adjudicating_evidence: withheld
+holds:
+  - example capsule only
+falsifiers:
+  - observational score identifies the split uniformly
+invitation: Do not open the adjudicating set until this wording is frozen.
+visibility: public
+sensitivity: []
+publish:
+  x: true
+  mode: review
+  prefer: single

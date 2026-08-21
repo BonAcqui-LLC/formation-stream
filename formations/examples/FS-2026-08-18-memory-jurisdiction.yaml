@@ -1,0 +1,30 @@
+schema_version: formation.v0.1
+id: FS-2026-08-18-memory-jurisdiction
+type: question
+title: Memory is not identical to jurisdiction
+projects:
+  - Fractalish
+  - FormationCore
+  - APTD
+question: >
+  If two identical present states behave differently because of history,
+  where does the missing history physically reside — and why should that
+  residue automatically have authority?
+body: >
+  FormationCore had to separate formed from currently admissible.
+  A contradiction scar can remain after it stops blocking. New sensor
+  input is not new authority. Intelligence can propose. Judgment must
+  be earned.
+epistemic_status: derived
+project_status: testing
+holds:
+  - no claim that nature uses the same cut
+falsifiers:
+  - a complete present-state description repeatedly predicts as well as any history-bearing model
+invitation: Attack the cut, not the slogan.
+visibility: public
+sensitivity: []
+publish:
+  x: true
+  mode: auto
+  prefer: single

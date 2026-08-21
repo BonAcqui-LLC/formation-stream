@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fractalish.com/schema/formation-v0.1.json",
+  "title": "Formation capsule",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type", "title", "epistemic_status", "project_status", "publish"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^FS-[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9][a-z0-9-]{1,48}$",
+      "description": "Stable formation ID. Never reuse. Corrections get a new ID plus parent."
+    },
+    "schema_version": { "type": "string", "const": "formation.v0.1" },
+    "type": {
+      "type": "string",
+      "enum": [
+        "thought",
+        "connection",
+        "question",
+        "conjecture",
+        "working_note",
+        "prediction",
+        "preregistration",
+        "experiment_start",
+        "result",
+        "negative_result",
+        "hold",
+        "correction",
+        "rejection",
+        "milestone",
+        "paper",
+        "dataset",
+        "code",
+        "correspondence",
+        "replication",
+        "falsifier",
+        "open_question",
+        "collab_request"
+      ]
+    },
+    "title": { "type": "string", "minLength": 4, "maxLength": 180 },
+    "question": { "type": "string", "maxLength": 800 },
+    "body": { "type": "string", "maxLength": 8000 },
+    "projects": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "epistemic_status": {
+      "type": "string",
+      "enum": [
+        "observed",
+        "derived",
+        "strongly_inferred",
+        "model_dependent",
+        "consistent_with",
+        "speculative",
+        "unknown",
+        "not_applicable"
+      ]
+    },
+    "project_status": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "testing",
+        "hold",
+        "supported",
+        "constrained",
+        "rejected",
+        "frozen",
+        "reproduced",
+        "not_reproduced"
+      ]
+    },
+    "claims": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 4 }
+    },
+    "evidence": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 4 }
+    },
+    "holds": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 4 }
+    },
+    "falsifiers": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 4 }
+    },
+    "invitation": { "type": "string", "maxLength": 500 },
+    "visibility": {
+      "type": "string",
+      "enum": ["public", "private", "internal"],
+      "default": "public"
+    },
+    "sensitivity": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["none", "medical", "legal", "security", "personal", "unreleased"]
+      }
+    },
+    "parent_id": { "type": "string" },
+    "prediction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "statement": { "type": "string" },
+        "baseline": { "type": "string" },
+        "scoring_rule": { "type": "string" },
+        "tolerance": { "type": "string" },
+        "data_exposure": { "type": "string" },
+        "adjudicating_evidence": {
+          "type": "string",
+          "enum": ["withheld", "opened", "not_applicable"]
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "url": { "type": "string" },
+        "path": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+        "kind": { "type": "string" }
+      }
+    },
+    "media": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string" },
+          "alt": { "type": "string" }
+        }
+      }
+    },
+    "publish": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "mode"],
+      "properties": {
+        "x": { "type": "boolean" },
+        "mode": {
+          "type": "string",
+          "enum": ["auto", "review", "hold", "private", "do_not_publish"]
+        },
+        "prefer": {
+          "type": "string",
+          "enum": ["single", "thread", "quote", "auto"]
+        }
+      }
+    }
+  }
+}

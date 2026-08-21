@@ -1,0 +1,45 @@
+name: formation-stream
+
+on:
+  workflow_dispatch:
+    inputs:
+      path:
+        description: Path to a formation YAML
+        required: true
+      live:
+        description: Set to 'yes' to post (still requires FORMATION_STREAM_DRY_RUN=0)
+        default: "no"
+  push:
+    paths:
+      - "formations/approved/**.yaml"
+      - "formations/approved/**.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Validate examples and approved
+        run: |
+          python -m formation_stream.cli validate formations/examples/FS-2026-08-18-frrt-negative.yaml
+          python -m pytest -q
+      - name: Preview dispatched capsule
+        if: github.event_name == 'workflow_dispatch'
+        run: python -m formation_stream.cli preview "${{ github.event.inputs.path }}"
+      - name: Live publish (dispatch only)
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.live == 'yes'
+        env:
+          FORMATION_STREAM_DRY_RUN: "0"
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+        run: python -m formation_stream.cli publish "${{ github.event.inputs.path }}" --live --yes

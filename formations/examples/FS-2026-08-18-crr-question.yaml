@@ -1,0 +1,31 @@
+schema_version: formation.v0.1
+id: FS-2026-08-18-crr-question
+type: working_note
+title: Can formation become its own future address
+projects:
+  - Fractalish
+  - CRR
+question: >
+  Can a consequence of prior formation become a condition-sensitive
+  return path without explicitly encoding its destination?
+body: >
+  CRR asks whether a trace left by an earlier formation can later cause
+  the right dormant pathway to become active again — without a controller
+  already knowing where that pathway lives.
+epistemic_status: speculative
+project_status: proposed
+claims: []
+evidence: []
+holds:
+  - no physical demonstration
+  - cross-substrate recurrence untested
+falsifiers:
+  - the destination is actually encoded through conventional addressing
+  - the apparent history effect disappears under a richer present-state description
+invitation: If you see the conventional address we missed, point at it.
+visibility: public
+sensitivity: []
+publish:
+  x: true
+  mode: auto
+  prefer: auto

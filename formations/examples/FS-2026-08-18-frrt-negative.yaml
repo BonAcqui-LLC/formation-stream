@@ -1,0 +1,36 @@
+schema_version: formation.v0.1
+id: FS-2026-08-18-frrt-negative
+type: negative_result
+title: FRRT did not yield a useful successor grammar at 100 microseconds
+projects:
+  - Fractalish
+  - FRRT
+question: >
+  Do richer representations of processor transients expose a compact
+  successor grammar at the available 100-microsecond observation resolution?
+body: >
+  Increasing representation richness did not expose useful successor
+  restrictions. Type compression is not residual-build compression.
+  Visual complexity and coarse recurring categories were not enough.
+epistemic_status: observed
+project_status: frozen
+claims:
+  - At the declared 100 µs cadence, the Google binary corpus did not
+    support a useful recursive-admissibility grammar.
+evidence:
+  - Frozen FRRT program disposition DATA_RESOLUTION_LIMIT_DOMINATES.
+holds:
+  - Does not demonstrate that the underlying processor has no richer physics.
+  - Do not cite FRRT as supporting Recursive Admissibility Theory.
+falsifiers:
+  - A higher-resolution record of the same process yields a compact grammar
+    that beats native baselines under a frozen scorer.
+invitation: If you have a cleaner reading of the same null, say so.
+visibility: public
+sensitivity: []
+artifact:
+  url: https://github.com/BonAcqui-LLC/fractalish
+publish:
+  x: true
+  mode: auto
+  prefer: single

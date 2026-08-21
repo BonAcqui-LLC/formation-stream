@@ -1,0 +1,34 @@
+schema_version: formation.v0.1
+id: FS-2026-08-18-radt-naming
+type: correction
+title: Recursive Admissibility is not a proprietary Fractalish coinage
+projects:
+  - Fractalish
+  - RAdT
+parent_id: FS-2026-08-18-crr-question
+question: >
+  What is the smallest present representation that can explain, predict,
+  reconstruct, and govern later formation?
+body: >
+  We independently developed a formation-centered research program that
+  overlaps a territory already named. Andrew John Paton publicly used
+  Recursive Admissibility in 2026 for gated continuation under constraint
+  and memory. We keep the phrase as a historical name for one relation,
+  not as a priority claim. The experimental trunk remains Sequence-Snapshot
+  Divergence. The object matters more than the noun.
+epistemic_status: observed
+project_status: constrained
+claims:
+  - No priority is claimed for the phrase Recursive Admissibility.
+holds:
+  - This does not establish a theory of nature.
+falsifiers: []
+invitation: If you know an earlier use, send the citation.
+visibility: public
+sensitivity: []
+artifact:
+  url: https://github.com/BonAcqui-LLC/fractalish/blob/main/research/recursive-admissibility/INTRODUCTION_TO_RECURSIVE_ADMISSIBILITY_2026-08-18.md
+publish:
+  x: true
+  mode: auto
+  prefer: auto
