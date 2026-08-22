@@ -39,5 +39,5 @@ artifact:
   kind: working_draft_packet
 publish:
   x: true
-  mode: review
+  mode: auto
   prefer: auto
